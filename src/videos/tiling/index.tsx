@@ -46,8 +46,8 @@ const Angle = ({t}: SceneProps) => {
             <Around placed={PLACED.cube} count={4} colors={HUES} grow={4 * ramp(frame, near, 70)} scale={s} />
           </Posed>
         ) : (
-          <Posed pose={{turn: euler(0.5, -0.6 + frame * 0.005), scale: 0.36}}>
-            {CUBES.map((c, i) => <Block key={i} solid={CUBE} at={add(c, c, 0.5 * (1 - ramp(frame, 20, 60)))} color={(c[0] + c[1] + c[2]) % 4 ? '#2f7fd0' : '#23a6bd'} edge={0.05} />)}
+          <Posed pose={{turn: euler(0.5, -0.6 + frame * 0.005), scale: 0.335, position: [0, 0.08, 0]}}>
+            {CUBES.map((c, i) => <Block key={i} solid={CUBE} at={add(c, c, 0.25 * (1 - ramp(frame, 20, 60)))} color={(c[0] + c[1] + c[2]) % 4 ? '#2f7fd0' : '#23a6bd'} edge={0.05} />)}
           </Posed>
         )}
       </Stage>
@@ -110,7 +110,7 @@ const Truncated = ({t}: SceneProps) => {
   const frame = useCurrentFrame();
   const many = t('c1', 0.72);
   const zoom = ramp(frame, many - 10, 40);
-  const s = mix(0.5, 0.315, zoom);
+  const s = mix(0.43, 0.315, zoom);
   const focus = EDGE_MIDDLE.map((x) => -x * (1 - zoom)) as unknown as Vec3;
   const start = (i: number) => (i === 0 ? -30 : i < 3 ? t('c1', 0.28) + (i - 1) * 24 : many + (i - 3) * 5);
   const turn = euler(-0.42, 0.14 * Math.sin(frame / 45), 0.3).multiply(TOWARD).slerp(euler(0.45, -0.35 + frame * 0.004), zoom);
@@ -118,11 +118,11 @@ const Truncated = ({t}: SceneProps) => {
   return (
     <>
       <Stage>
-        <Posed pose={{turn, scale: s}}>
+        <Posed pose={{turn, scale: s, position: [0, 0.1 * (1 - zoom), 0]}}>
           <group position={[...focus]}>
             {ORDER.map((c, i) => {
               const p = ramp(frame, start(i), 18);
-              const away = i === 0 ? 0 : 0.5 * (1 - p);
+              const away = i === 0 ? 0 : 0.2 * (1 - p);
               const color = i === 0 ? '#2f7fd0' : c[0] % 4 ? '#d97a2b' : '#23a6bd';
               if (i < 3 && zoom < 1) {
                 return p <= 0.01 ? null : (

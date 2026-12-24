@@ -29,9 +29,13 @@ const FLAT = new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().se
 /** 図の全体が中央に来る置き方 */
 const place = (points: readonly Vec3[], open: number, sway: number): Pose => {
   const turn = euler(0.42, -0.5 + sway).slerp(FLAT, open);
-  const scale = mix(0.128, 0.083, open);
   const moved = points.map((p) => new THREE.Vector3(...p).applyQuaternion(turn));
-  const center = (k: 'x' | 'y' | 'z') => (Math.min(...moved.map((p) => p[k])) + Math.max(...moved.map((p) => p[k]))) / 2;
+  const range = (k: 'x' | 'y' | 'z') => [Math.min(...moved.map((p) => p[k])), Math.max(...moved.map((p) => p[k]))];
+  const center = (k: 'x' | 'y' | 'z') => (range(k)[0] + range(k)[1]) / 2;
+  const half = (k: 'x' | 'y' | 'z') => (range(k)[1] - range(k)[0]) / 2;
+  // 手前ほど大きく見えることも入れて、開く途中でも枠に収まる大きさにする（7.6 はカメラまでの距離）
+  const fit = (limit: number, size: number) => (limit * 7.6) / (7.6 * size + limit * half('z'));
+  const scale = Math.min(mix(0.128, 0.083, open), fit(2.5, half('x')), fit(1.92, half('y')));
   return {turn, scale, position: [-center('x') * scale, -center('y') * scale + 0.16, -center('z') * scale]};
 };
 /** 道の全長に対する割合 progress までの線分 */

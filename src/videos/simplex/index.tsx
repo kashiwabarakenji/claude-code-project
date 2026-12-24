@@ -30,12 +30,13 @@ const TOP = value(PLAN.vertices[BEST]);
 const SHAPE = VIEWS[VIEWS.length - 1];
 const show = (x: number) => (Math.abs(x - Math.round(x)) < 1e-6 ? String(Math.round(x)) : x.toFixed(1));
 
-const AXES = [{to: [5, 0, 0], name: 'x'}, {to: [0, 5, 0], name: 'y'}, {to: [0, 0, 4.9], name: 'z'}] as const;
-const Axes = ({scale}: {scale: number}) => <Bars segments={AXES.map(({to}): Segment => [up([0, 0, 0]), up(to)])} radius={0.012 / scale} color={COLORS.muted} />;
-const AxisNames = ({pose}: {pose: Pose}) => (
+const AXES = [{to: [1, 0, 0], name: 'x'}, {to: [0, 1, 0], name: 'y'}, {to: [0, 0, 1], name: 'z'}] as const;
+const along = (to: Vec3, reach: number) => up([to[0] * reach, to[1] * reach, to[2] * reach]);
+const Axes = ({scale, reach = 4.95}: {scale: number; reach?: number}) => <Bars segments={AXES.map(({to}): Segment => [up([0, 0, 0]), along(to, reach)])} radius={0.012 / scale} color={COLORS.muted} />;
+const AxisNames = ({pose, reach = 4.95}: {pose: Pose; reach?: number}) => (
   <Overlay>
     {AXES.map(({to, name}) => {
-      const {x, y} = project(up(to.map((k) => k * 1.06) as unknown as Vec3), pose);
+      const {x, y} = project(along(to, reach * 1.06), pose);
       return <text key={name} x={x} y={y + 12} textAnchor="middle" fontSize={38} fontWeight={900} fill={COLORS.muted}>{name}</text>;
     })}
   </Overlay>
@@ -52,17 +53,19 @@ const Model = ({t}: SceneProps) => {
   const fresh = n > 0 && frame >= begin ? 1 - ramp(frame, starts[n - 1] + 14, 24) : 0;
   const cut = n > 0 ? LIMITS[n - 1] : null;
   const isNew = (i: number) => cut !== null && REGIONS[n].faces[i].every((v) => Math.abs(dot(cut.n, REGIONS[n].vertices[v]) - cut.d) < 1e-6);
-  const scale = frame < begin ? 0.54 : mix(0.36, 0.54, ramp(frame, starts[1], 90));
+  const scale = frame < begin ? 0.54 : mix(0.36, 0.54, ramp(frame, starts[2], 50));
   const pose = view(frame, scale);
+  // 最初の箱は 1 辺 6。軸の先が箱の外に出るようにする
+  const reach = frame >= begin && n < 3 ? 6.8 : 4.95;
   return (
     <>
       <Stage>
         <Posed pose={pose}>
-          <Axes scale={scale} />
+          <Axes scale={scale} reach={reach} />
           <Body solid={solid} face={(i) => (isNew(i) ? {color: mix(0, 1, fresh) > 0.5 ? COLORS.orange : COLORS.blue, opacity: 0.3 + 0.45 * fresh} : {color: COLORS.blue, opacity: 0.3})} edge={0.02 / scale} dot={0.05 / scale} />
         </Posed>
       </Stage>
-      <AxisNames pose={pose} />
+      <AxisNames pose={pose} reach={reach} />
       <Panel title="頂点をたどって">
         <Step at={10} top={186} size={72} style={{fontWeight: 900, color: COLORS.yellow}}>最適解へ</Step>
         <Step at={t('a1', 0.55)} top={330} size={44}>利益 = 3x + 5y + 4z → 最大に</Step>

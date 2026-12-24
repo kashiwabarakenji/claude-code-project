@@ -40,7 +40,7 @@ const Frame = ({t}: SceneProps) => {
   const frame = useCurrentFrame();
   const plates = t('a2') - 6;
   const solid = frame >= plates;
-  const lean = 0.62 * Math.sin(Math.max(0, frame - t('a1', 0.2)) / 17);
+  const lean = 0.42 - 0.42 * Math.cos(Math.max(0, frame - t('a1', 0.2)) / 15);
   const side = 1.5;
   const [dx, dy] = [side * Math.sin(lean), side * Math.cos(lean)];
   const quad: Vec3[] = [[-side / 2, 0, 0], [side / 2, 0, 0], [side / 2 + dx, dy, 0], [-side / 2 + dx, dy, 0]];
@@ -53,7 +53,7 @@ const Frame = ({t}: SceneProps) => {
           <Posed pose={{turn: euler(0.35, frame * 0.012), scale: s}}><Plates solid={ICOSAHEDRON} scale={s} /></Posed>
         ) : (
           <>
-            {[{points: quad, x: -1.3, color: COLORS.cyan}, {points: triangle, x: 1.3, color: COLORS.orange}].map(({points, x, color}) => (
+            {[{points: quad, x: -1.5, color: COLORS.cyan}, {points: triangle, x: 1.3, color: COLORS.orange}].map(({points, x, color}) => (
               <group key={x} position={[x, -0.7, 0]}>
                 <Bars segments={loop(points)} radius={0.06} color={color} />
                 <Dots points={points} radius={0.12} color={COLORS.text} />
