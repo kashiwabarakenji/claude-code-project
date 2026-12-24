@@ -25,6 +25,10 @@
 | 17 | [頂点をたどって最適解へ（線形計画法）](out/simplex_method.mp4) | 1:25 |
 | 18 | [格子点を数えて体積を知る](out/lattice_points.mp4) | 1:27 |
 | 19 | [大円のグラフは3色で塗れるか（未解決問題の紹介）](out/great_circles.mp4) | 2:29 |
+| 20 | [立方体に、同じ大きさの立方体を通せるか](out/rupert.mp4) | 1:32 |
+| 21 | [7つの面が、すべて隣り合う多面体](out/seven_faces.mp4) | 1:30 |
+| 22 | [並べ替えがつくる多面体](out/permutohedron.mp4) | 1:35 |
+| 23 | [3枚の鏡で多面体をつくる](out/kaleidoscope.mp4) | 1:35 |
 
 ## 動かし方
 

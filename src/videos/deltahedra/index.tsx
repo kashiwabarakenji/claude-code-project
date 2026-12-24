@@ -78,7 +78,7 @@ const Rule = ({t}: SceneProps) => {
     <>
       <Stage>
         {first > 0.01 ? (
-          <Posed pose={{turn: euler(0.5, -0.75 + frame / 95), scale: 1.3 * first, position: [0, 0.1, 0]}}>
+          <Posed pose={{turn: euler(0.5, 1.1 + 0.3 * Math.sin(frame / 60)), scale: 1.3 * first, position: [0, 0.1, 0]}}>
             {OCTAHEDRON.faces.map((_, i) => {
               const c = middle(pointsOf(OCTAHEDRON, i));
               const pts = pointsOf(OCTAHEDRON, i).map((p): Vec3 => [p[0] / 1.6 + c[0] * apart * 0.75, p[1] / 1.6 + c[1] * apart * 0.75, p[2] / 1.6 + c[2] * apart * 0.75]);
@@ -208,7 +208,7 @@ const Why = ({t}: SceneProps) => {
               const p = ramp(frame, s, 18);
               const pts = pointsOf(SIXTEEN, f);
               const c = middle(pts);
-              return <group key={f} position={times(c, 1.2 * (1 - p))}><Sheet points={pts} color={TOP.includes(f) ? ROSE : BOTTOM.includes(f) ? COLORS.cyan : COLORS.blue} opacity={0.6 * p} /></group>;
+              return <group key={f} position={times(c, 0.3 * (1 - p))}><Sheet points={pts} color={TOP.includes(f) ? ROSE : BOTTOM.includes(f) ? COLORS.cyan : COLORS.blue} opacity={0.6 * p} /></group>;
             })}
             <Bars segments={edges} radius={0.016} />
             {ringDots.map(({points, at, color}, i) => <Dots key={i} points={points} radius={0.06 * ramp(frame, at, 14)} color={color} glow={0.3} />)}

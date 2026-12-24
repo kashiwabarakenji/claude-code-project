@@ -95,7 +95,7 @@ const ring = ([cx, cy]: Point, r: number, n = 64): [Point, Point][] => {
 };
 const FLOOR = -0.55;
 const floor = (p: Point) => place(p, FLOOR);
-const view = (turn: number, tilt = 0.42): Pose => ({turn: euler(tilt, turn), scale: 1.1, position: [0, -0.52, 0]});
+const view = (turn: number, tilt = 0.42): Pose => ({turn: euler(tilt, turn), scale: 1.04, position: [0, -0.44, 0]});
 const Ground = ({opacity = 1}: {opacity?: number}) => (
   <Sheet points={[[-1.14, FLOOR - 0.01, -1.14], [1.14, FLOOR - 0.01, -1.14], [1.14, FLOOR - 0.01, 1.14], [-1.14, FLOOR - 0.01, 1.14]]} color="#334155" opacity={0.5 * opacity} />
 );
@@ -111,7 +111,7 @@ const Lift = ({t}: SceneProps) => {
   return (
     <>
       <Stage>
-        <Posed pose={{turn: euler(mix(0.42, 0.92, over), 0.35 + 0.0045 * frame), scale: mix(1.1, 1.02, over), position: [0, mix(-0.52, -0.22, over), 0]}}>
+        <Posed pose={{turn: euler(mix(0.42, 0.92, over), 0.35 + 0.0045 * frame), scale: mix(1.04, 1, over), position: [0, mix(-0.44, -0.2, over), 0]}}>
           <Ground />
           <Bowl opacity={ramp(frame, t('b1', 0.5), 30) * (1 - fall)} />
           <Bars segments={POINTS.map((p, i) => [floor(p), mixVec(floor(p), up(p), rise(i))] as const)} radius={0.006 * (1 - fall)} color={COLORS.muted} />

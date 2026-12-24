@@ -210,7 +210,7 @@ const Use = ({t}: SceneProps) => {
           <Tinted solid={SHAPE} opacity={0.75} edge={mix(0.02, 0.026, swap)} />
         </Posed>
         {swap > 0.01 ? (
-          <Posed pose={{turn, scale: 0.62 * swap, position: [1.28, 0.12, 0]}}>
+          <Posed pose={{turn, scale: 0.53 * swap, position: [1.24, 0.12, 0]}}>
             <Ball radius={1} opacity={0.8} />
             {NORMALS.map((n, i) => <Arrow key={i} from={n} to={add(n, VECTORS[i], 0.62)} radius={0.036} color={HUES[i]} />)}
           </Posed>

@@ -19,7 +19,7 @@ import narration from './narration.json';
 export const TIMELINE = buildTimeline(narration, durations);
 
 const PIECES = [COLORS.blue, COLORS.orange, '#34d399'];
-const UNIT = 250;
+const UNIT = 218;
 const Flats = ({moves, at, x, y, opacity = 1, cut = 1}: {moves: readonly Move[]; at: (i: number) => number; x: number; y: number; opacity?: number; cut?: number}) => (
   <g opacity={opacity}>
     {moves.map((m, i) => (
@@ -55,7 +55,7 @@ const Plane = ({t}: SceneProps) => {
 /** 体積を立方体（8）にそろえた正四面体。もとの体積は 辺³ / (6√2) */
 const TETRA_SCALE = (8 / (edgeLength(TETRAHEDRON) ** 3 / (6 * Math.SQRT2))) ** (1 / 3);
 const TETRA: Polyhedron = {...TETRAHEDRON, vertices: TETRAHEDRON.vertices.map((v): Vec3 => [v[0] * TETRA_SCALE, v[1] * TETRA_SCALE, v[2] * TETRA_SCALE])};
-const Pair = ({frame, size = 0.5, y = 0.2}: {frame: number; size?: number; y?: number}) => (
+const Pair = ({frame, size = 0.48, y = 0.34}: {frame: number; size?: number; y?: number}) => (
   <>
     <Posed pose={{turn: euler(0.42, 0.5 + frame / 95), scale: size, position: [-1.25, y, 0]}}><Block solid={TETRA} color={COLORS.orange} edge={0.028} /></Posed>
     <Posed pose={{turn: euler(0.42, 0.3 - frame / 95), scale: size, position: [1.25, y, 0]}}><Block solid={CUBE} color={COLORS.blue} edge={0.028} /></Posed>
@@ -205,7 +205,7 @@ const Compare = ({t}: SceneProps) => {
   const verdict = ramp(frame, t('e3', 0.45), 18);
   return (
     <>
-      <Stage><Pair frame={frame} size={0.4} y={0.95} /></Stage>
+      <Stage><Pair frame={frame} size={0.37} y={1.06} /></Stage>
       <Overlay>
         <text x={302} y={478} textAnchor="middle" fontSize={44} fontWeight={900} fill={COLORS.orange} opacity={ramp(frame, t('e2', 0.04), 14)}>{verdict > 0.5 ? 'D ≠ 0' : '二面角 約 70.5°'}</text>
         <text x={850} y={478} textAnchor="middle" fontSize={44} fontWeight={900} fill={COLORS.cyan} opacity={ramp(frame, t('e1', 0.1), 14)}>{frame > t('e1', 0.8) ? 'D = 0' : '二面角 90°'}</text>

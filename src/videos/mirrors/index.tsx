@@ -84,8 +84,9 @@ const ANGLES = ['60°', '90°', '45°'];
 const Three = ({t}: SceneProps) => {
   const frame = useCurrentFrame();
   const k = K[4];
-  const grow = ramp(frame, t('b2', 0.06), 70);
-  const pose: Pose = {turn: euler(-0.55 * (1 - grow) + 0.12, -0.75 * (1 - grow) + 0.35 * Math.sin(frame / 90) + grow * 0.2).multiply(FRONT), scale: mix(2.2, 1.58, grow), position: [mix(0.25, 0, grow), mix(-0.7, 0, grow), 0]};
+  const settle = ramp(frame, t('b2', 0.02), 30);
+  const grow = ramp(frame, t('b2', 0.02) + 26, 66);
+  const pose: Pose = {turn: euler(-0.55 * (1 - grow) + 0.12, -0.75 * (1 - grow) + 0.35 * Math.sin(frame / 90) + grow * 0.2).multiply(FRONT), scale: mix(2.2, 1.58, settle), position: [mix(0.25, 0, settle), mix(-0.7, 0, settle), 0]};
   const angles = ramp(frame, t('b1', 0.35), 20) * (1 - ramp(frame, t('b2', 0.02), 16));
   return (
     <>
@@ -191,7 +192,7 @@ const Shapes = ({t}: SceneProps) => {
   );
 };
 
-const FAMILY = [{p: 3, name: '60°', note: '正四面体の仲間', x: -1.72}, {p: 4, name: '45°', note: '立方体の仲間', x: 0}, {p: 5, name: '36°', note: '正二十面体の仲間', x: 1.72}];
+const FAMILY = [{p: 3, name: '60°', note: '正四面体の仲間', x: -1.62}, {p: 4, name: '45°', note: '立方体の仲間', x: 0}, {p: 5, name: '36°', note: '正二十面体の仲間', x: 1.62}];
 const LOOP: Vec3[] = [[1, 1, 1], [0, 1, 1], [0, 0, 1], [1, 0, 1], [1, 0, 0], [1, 1, 0]];
 const Angles = ({t}: SceneProps) => {
   const frame = useCurrentFrame();
@@ -203,7 +204,7 @@ const Angles = ({t}: SceneProps) => {
       <Stage>
         {FAMILY.map(({p, x}, i) => {
           const show = i === 1 ? 1 : ramp(frame, at[i], 20);
-          const scale = 0.78 * show;
+          const scale = 0.68 * show;
           return scale < 0.02 ? null : (
             <Posed key={p} pose={{turn: euler(0.35, 0.3 + frame / 110), scale, position: [x, 0.35, 0]}}>
               <Reflected k={K[p]} p={wythoff(K[p])(...w)} scale={scale * 1.5} opacity={0.66} />
