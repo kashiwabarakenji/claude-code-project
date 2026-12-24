@@ -1,0 +1,33 @@
+{
+  "name": "polyhedron-video",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test src/geometry/polyhedra.test.ts",
+    "check:05s": "remotion still Polyhedron out/check_05s.png --frame=150",
+    "check:15s": "remotion still Polyhedron out/check_15s.png --frame=450",
+    "check:25s": "remotion still Polyhedron out/check_25s.png --frame=750",
+    "check": "npm run check:05s && npm run check:15s && npm run check:25s",
+    "render": "remotion render Polyhedron out/polyhedron.mp4"
+  },
+  "dependencies": {
+    "@fontsource-variable/noto-sans-jp": "5.3.2",
+    "@react-three/fiber": "9.8.2",
+    "@remotion/cli": "4.0.551",
+    "@remotion/three": "4.0.551",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.8",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.188.0",
+    "typescript": "5.9.3"
+  }
+}
