@@ -112,3 +112,9 @@ export const Sqrt = ({children}: {children: ReactNode}) => (
     {children}
   </span>
 );
+
+/** 下付きの文字 */
+export const Sub = ({children}: {children: ReactNode}) => <span style={{fontSize: '0.62em', position: 'relative', top: '0.32em', marginLeft: '0.04em'}}>{children}</span>;
+
+/** 上付きの文字 */
+export const Sup = ({children}: {children: ReactNode}) => <span style={{fontSize: '0.62em', position: 'relative', top: '-0.52em', marginLeft: '0.04em'}}>{children}</span>;

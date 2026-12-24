@@ -259,6 +259,7 @@ export const Box = ({at, top, height = 124, size = 56, color = COLORS.yellow, ch
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
+        textAlign: 'center',
         whiteSpace: 'nowrap',
         fontSize: size,
         fontWeight: 900,

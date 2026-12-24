@@ -1,8 +1,8 @@
 import type {ReactNode} from 'react';
 import * as THREE from 'three';
-import type {Vec3} from '../../geometry/polyhedra';
-import {STAGE_HEIGHT} from '../../narrated/parts';
-import {CANVAS_WIDTH, COLORS} from '../../theme';
+import type {Vec3} from '../geometry/polyhedra';
+import {STAGE_HEIGHT} from './parts';
+import {CANVAS_WIDTH, COLORS} from '../theme';
 
 /** 3D の群の置き方。図と、上に重ねる文字とで共有する */
 export type Pose = {turn: THREE.Quaternion; scale: number; position?: Vec3};

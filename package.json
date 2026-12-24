@@ -20,7 +20,15 @@
     "render:nets": "remotion render CubeNets out/cube_nets.mp4",
     "render:golden": "remotion render GoldenIcosahedron out/golden_icosahedron.mp4",
     "render:pyramid": "remotion render PyramidVolume out/pyramid_volume.mp4",
-    "render:combinatorics": "remotion render Combinatorics out/combinatorics.mp4"
+    "render:combinatorics": "remotion render Combinatorics out/combinatorics.mp4",
+    "render:rotations": "remotion render CubeRotations out/cube_rotations.mp4",
+    "render:fullerene": "remotion render Fullerene out/fullerene.mp4",
+    "render:polychora": "remotion render RegularPolychora out/polychora.mp4",
+    "render:tiling": "remotion render SpaceFilling out/space_filling.mp4",
+    "render:rigidity": "remotion render Rigidity out/rigidity.mp4",
+    "render:geodesics": "remotion render ShortestPath out/shortest_path.mp4",
+    "render:simplex": "remotion render SimplexMethod out/simplex_method.mp4",
+    "render:ehrhart": "remotion render LatticePoints out/lattice_points.mp4"
   },
   "dependencies": {
     "@fontsource-variable/noto-sans": "5.3.1",

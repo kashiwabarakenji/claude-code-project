@@ -10,4 +10,12 @@ out/*
 !out/golden_icosahedron.mp4
 !out/pyramid_volume.mp4
 !out/combinatorics.mp4
+!out/cube_rotations.mp4
+!out/fullerene.mp4
+!out/polychora.mp4
+!out/space_filling.mp4
+!out/rigidity.mp4
+!out/shortest_path.mp4
+!out/simplex_method.mp4
+!out/lattice_points.mp4
 .remotion

@@ -16,8 +16,8 @@ import {buildTimeline} from '../../narrated/timeline';
 import {CANVAS_WIDTH, COLORS} from '../../theme';
 import durations from './durations.json';
 import narration from './narration.json';
-import {Binom, euler, Overlay, Posed, project, Tag} from './space';
-import type {Pose} from './space';
+import {Binom, euler, Overlay, Posed, project, Tag} from '../../narrated/space';
+import type {Pose} from '../../narrated/space';
 
 export const TIMELINE = buildTimeline(narration, durations);
 
