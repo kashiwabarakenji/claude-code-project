@@ -19,7 +19,8 @@
     "render:torus": "remotion render Genus out/holed_polyhedra.mp4",
     "render:nets": "remotion render CubeNets out/cube_nets.mp4",
     "render:golden": "remotion render GoldenIcosahedron out/golden_icosahedron.mp4",
-    "render:pyramid": "remotion render PyramidVolume out/pyramid_volume.mp4"
+    "render:pyramid": "remotion render PyramidVolume out/pyramid_volume.mp4",
+    "render:combinatorics": "remotion render Combinatorics out/combinatorics.mp4"
   },
   "dependencies": {
     "@fontsource-variable/noto-sans": "5.3.1",

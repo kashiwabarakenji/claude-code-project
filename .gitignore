@@ -9,4 +9,5 @@ out/*
 !out/cube_nets.mp4
 !out/golden_icosahedron.mp4
 !out/pyramid_volume.mp4
+!out/combinatorics.mp4
 .remotion

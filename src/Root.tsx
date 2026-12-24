@@ -1,6 +1,7 @@
 import {Composition} from 'remotion';
 import {PolyhedronVideo} from './PolyhedronVideo';
 import {VIDEO} from './theme';
+import * as combinatorics from './videos/combinatorics';
 import * as deficit from './videos/deficit';
 import * as eulerproof from './videos/eulerproof';
 import * as golden from './videos/golden';
@@ -20,6 +21,7 @@ const SERIES = {
   CubeNets: nets,
   GoldenIcosahedron: golden,
   PyramidVolume: pyramid,
+  Combinatorics: combinatorics,
 };
 
 export const Root = () => (
