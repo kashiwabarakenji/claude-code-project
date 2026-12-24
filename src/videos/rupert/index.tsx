@@ -29,8 +29,8 @@ const Question = ({t}: SceneProps) => {
   return (
     <>
       <Stage>
-        <Posed pose={{turn: euler(0.42, 0.6 + frame / 160), scale: 1.35, position: [mix(-1.32, -0.85, near), 0.15, 0]}}><Block solid={UNIT} color={COLORS.blue} edge={0.014} /></Posed>
-        <Posed pose={{turn: euler(0.42, 0.25 - frame / 160), scale: 1.35, position: [mix(1.32, 0.85, near), 0.15, 0]}}><Block solid={UNIT} color={COLORS.orange} edge={0.014} /></Posed>
+        <Posed pose={{turn: euler(0.42, 0.6 + frame / 160), scale: 1.35, position: [mix(-1.32, -1.02, near), 0.15, 0]}}><Block solid={UNIT} color={COLORS.blue} edge={0.014} /></Posed>
+        <Posed pose={{turn: euler(0.42, 0.25 - frame / 160), scale: 1.35, position: [mix(1.32, 1.02, near), 0.15, 0]}}><Block solid={UNIT} color={COLORS.orange} edge={0.014} /></Posed>
       </Stage>
       <Caption opacity={ramp(frame, 14, 16)}>まったく同じ大きさ</Caption>
       <Panel title="立方体に、同じ大きさの">
@@ -55,7 +55,7 @@ const Shadow = ({t}: SceneProps) => {
   const turn = euler(0.42, 0.7).slerp(DIAGONAL, p);
   const outline = ramp(frame, t('b1', 0.8), 18);
   const lay = ramp(frame, t('b2', 0.12), 30);
-  const scale = 2.15;
+  const scale = 2.02;
   return (
     <>
       <FlatStage>
@@ -65,7 +65,7 @@ const Shadow = ({t}: SceneProps) => {
         <group position={[0, 0.12, 0]} scale={scale}>
           <Sheet points={HEXAGON} color={COLORS.blue} opacity={0.35 * outline} />
           <Bars segments={loop(HEXAGON)} radius={0.014 * outline} color={COLORS.cyan} glow={0.3} />
-          <group position={[0, (1 - lay) * 1.2, 0]}>
+          <group position={[0, (1 - lay) * 0.22, 0]}>
             <Sheet points={SQUARE} color={COLORS.orange} opacity={0.6 * lay} />
             <Bars segments={loop(SQUARE)} radius={0.012 * lay} color={COLORS.yellow} glow={0.3} />
           </group>

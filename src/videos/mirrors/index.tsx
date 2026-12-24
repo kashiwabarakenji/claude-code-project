@@ -85,7 +85,7 @@ const Three = ({t}: SceneProps) => {
   const frame = useCurrentFrame();
   const k = K[4];
   const grow = ramp(frame, t('b2', 0.06), 70);
-  const pose: Pose = {turn: euler(-0.55 * (1 - grow) + 0.12, -0.75 * (1 - grow) + 0.35 * Math.sin(frame / 90) + grow * 0.2).multiply(FRONT), scale: 1.58, position: [0, 0, 0]};
+  const pose: Pose = {turn: euler(-0.55 * (1 - grow) + 0.12, -0.75 * (1 - grow) + 0.35 * Math.sin(frame / 90) + grow * 0.2).multiply(FRONT), scale: mix(2.2, 1.58, grow), position: [mix(0.25, 0, grow), mix(-0.7, 0, grow), 0]};
   const angles = ramp(frame, t('b1', 0.35), 20) * (1 - ramp(frame, t('b2', 0.02), 16));
   return (
     <>
@@ -162,12 +162,12 @@ const Inset = ({w, k, x, y}: {w: Vec3; k: Kaleidoscope; x: number; y: number}) =
 const Shapes = ({t}: SceneProps) => {
   const frame = useCurrentFrame();
   const c2 = t('c2', 0.02);
-  const starts = [t('c1', 0.62), t('c1', 0.86), ...[0, 1, 2, 3, 4].map((i) => c2 + i * 80)];
+  const starts = [t('c1', 0.62), t('c1', 0.86), ...[0, 1, 2, 3, 4].map((i) => c2 + i * 78)];
   const w = weightsAt(frame, starts, STOPS.map((s) => s.w), START);
   const p = wythoff(K[4])(...w);
   const link = ramp(frame, t('c1', 0.3), 24);
-  const now = starts.filter((s) => frame >= s + 26).length - 1;
-  const moving = starts.some((s) => frame >= s && frame < s + 26);
+  const now = starts.filter((s) => frame >= s + 34).length - 1;
+  const moving = starts.some((s) => frame >= s && frame < s + 34);
   const pose: Pose = {turn: euler(0.15 + 0.12 * Math.sin(frame / 70), 0.25 + frame / 140).multiply(FRONT), scale: 1.62, position: [0, 0.03, 0]};
   const solid = reflected(K[4], p);
   return (
@@ -185,7 +185,7 @@ const Shapes = ({t}: SceneProps) => {
         <Step at={t('c1', 0.3)} top={284} size={44}>→ 映った点をつなぐ</Step>
         <Step at={8} top={392} size={44}>頂点 <span style={{color: COLORS.yellow}}>{solid.vertices.length}</span> 個、面 <span style={{color: COLORS.yellow}}>{solid.faces.length}</span> 枚</Step>
         <Step at={8} top={476} size={36} style={{fontWeight: 500, color: COLORS.muted}}>三角形の中での、点の位置</Step>
-        <Inset w={w} k={K[4]} x={336} y={150} />
+        <Inset w={w} k={K[4]} x={300} y={185} />
       </Panel>
     </>
   );

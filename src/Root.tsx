@@ -19,6 +19,10 @@ import * as rupert from './videos/rupert';
 import * as szilassi from './videos/szilassi';
 import * as permutohedron from './videos/permutohedron';
 import * as mirrors from './videos/mirrors';
+import * as deltahedra from './videos/deltahedra';
+import * as minkowski from './videos/minkowski';
+import * as dehn from './videos/dehn';
+import * as delaunay from './videos/delaunay';
 import * as tiling from './videos/tiling';
 import * as torus from './videos/torus';
 import * as truncation from './videos/truncation';
@@ -48,6 +52,10 @@ const SERIES = {
   SevenFaces: szilassi,
   Permutohedron: permutohedron,
   Kaleidoscope: mirrors,
+  Deltahedra: deltahedra,
+  Minkowski: minkowski,
+  DehnInvariant: dehn,
+  Delaunay: delaunay,
 };
 
 export const Root = () => (

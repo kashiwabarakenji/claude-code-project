@@ -63,7 +63,7 @@ const Three = ({t}: SceneProps) => {
 const TOP = unit(PERMUTOHEDRON.vertices[indexOfWord([4, 3, 2, 1])]);
 const SIDE = unit(cross(TOP, [0.3, 1, 0.2]));
 const UPRIGHT = facing(SIDE, TOP, cross(SIDE, TOP));
-const poseAt = (angle: number, scale = 0.98, tilt = 0.12): Pose => ({turn: euler(tilt, angle).multiply(UPRIGHT), scale, position: [0, 0.05, 0]});
+const poseAt = (angle: number, scale = 0.74, tilt = 0.12): Pose => ({turn: euler(tilt, angle).multiply(UPRIGHT), scale, position: [0, 0.02, 0]});
 /** 手前の頂点ほどはっきり見せる札 */
 const Words = ({pose, size = 27, opacity = 1, on = () => false}: {pose: Pose; size?: number; opacity?: number; on?: (i: number) => boolean}) => {
   const at = PERMUTOHEDRON.vertices.map((v) => project(v.map((x) => x * 1.1) as unknown as Vec3, pose));
@@ -109,6 +109,13 @@ const Four = ({t}: SceneProps) => {
   );
 };
 
+/** 頂点の集まりを正面に向ける角度 */
+const aimAt = (points: readonly Vec3[]) => {
+  const c = points.reduce<Vec3>((s, p) => [s[0] + p[0], s[1] + p[1], s[2] + p[2]], [0, 0, 0]);
+  const [x, z] = [SIDE, cross(SIDE, TOP)].map((u) => c[0] * u[0] + c[1] * u[1] + c[2] * u[2]);
+  return -Math.atan2(x, z);
+};
+
 const EDGE_KIND = PERMUTOHEDRON.edges.map(([a, b]) => swapAt(WORDS[a], WORDS[b]));
 const faceWith = (words: string[]) => PERMUTOHEDRON.faces.findIndex((f) => f.length === words.length && f.every((v) => words.includes(WORDS[v].join(''))));
 /** 先頭が 2 の並び 6 つ（後ろの 3 つが並べ替わる）と、前後の 2 組が別々に入れ替わる 4 つ */
@@ -120,15 +127,10 @@ const Edges = ({t}: SceneProps) => {
   const four = ramp(frame, t('c2', 0.55), 20);
   const paint = (k: number) => ramp(frame, t('c1', 0.15) + k * 14, 18);
   // 見せたい面を正面に回す
-  const aim = (f: number) => {
-    const c = pointsOf(PERMUTOHEDRON, f).reduce<Vec3>((s, p) => [s[0] + p[0], s[1] + p[1], s[2] + p[2]], [0, 0, 0]);
-    const x = c[0] * SIDE[0] + c[1] * SIDE[1] + c[2] * SIDE[2];
-    const front = cross(SIDE, TOP);
-    return -Math.atan2(x, c[0] * front[0] + c[1] * front[1] + c[2] * front[2]);
-  };
+  const aim = (f: number) => aimAt(pointsOf(PERMUTOHEDRON, f));
   const [a, b] = [aim(HEXAGON), aim(SQUARE)];
   const angle = mix(mix(a - 1.4, a + 0.25, ramp(frame, 0, t('c2', 0.05))), b + 0.2 + Math.round((a - b) / (2 * Math.PI)) * 2 * Math.PI, ramp(frame, t('c2', 0.48), 50));
-  const pose = poseAt(angle + 0.08 * Math.sin(frame / 50), 0.98, 0.12);
+  const pose = poseAt(angle + 0.08 * Math.sin(frame / 50));
   const on = (i: number) => (six > 0.4 && PERMUTOHEDRON.faces[HEXAGON].includes(i)) || (four > 0.4 && PERMUTOHEDRON.faces[SQUARE].includes(i));
   return (
     <>
@@ -157,6 +159,7 @@ const Edges = ({t}: SceneProps) => {
 
 const PATH = bubble([4, 3, 2, 1]);
 const ROUTE = PATH.map(indexOfWord);
+const ROUTE_ANGLE = aimAt(ROUTE.map((i) => PERMUTOHEDRON.vertices[i]));
 const Sort = ({t}: SceneProps) => {
   const frame = useCurrentFrame();
   const from = t('d2', 0.24);
@@ -167,7 +170,7 @@ const Sort = ({t}: SceneProps) => {
   const points = ROUTE.map((i) => PERMUTOHEDRON.vertices[i]);
   const here = mixVec(points[step], points[step + 1], p);
   const done = frame < from ? 0 : step + (p >= 0.99 ? 1 : 0);
-  const pose = poseAt(0.4 + frame / 210, 0.98, 0.1);
+  const pose = poseAt(ROUTE_ANGLE + 0.45 * Math.sin((frame - 330) / 130), 0.74, 0.1);
   const on = ramp(frame, t('d1', 0.6), 16);
   const word = PATH[done];
   return (

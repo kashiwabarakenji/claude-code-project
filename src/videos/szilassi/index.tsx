@@ -30,7 +30,7 @@ const Tetra = ({t}: SceneProps) => {
   return (
     <>
       <Stage>
-        <Posed pose={{turn: euler(0.35, 0.5 + frame / 75), scale: 1.12, position: [0, 0, 0]}}>
+        <Posed pose={{turn: euler(0.35, 0.5 + frame / 75), scale: 0.98, position: [0, 0.2, 0]}}>
           {TETRAHEDRON.faces.map((_, i) => <Sheet key={i} points={pointsOf(TETRAHEDRON, i)} color={SEVEN[i * 2]} opacity={on ? (on.includes(i) ? 0.85 : 0.12) : 0.6} />)}
           <Bars segments={segmentsOf(TETRAHEDRON)} radius={0.02} />
           {edge ? <Bars segments={[edge]} radius={0.06} color="#ffffff" glow={0.5} /> : null}
@@ -205,14 +205,14 @@ const Next = ({t}: SceneProps) => {
   return (
     <>
       <Stage>
-        <Posed pose={{turn: turn(0.4), scale: 0.44, position: [-1.74, 0.45, 0]}}>
+        <Posed pose={{turn: turn(0.4), scale: 0.44, position: [-1.74, 0.62, 0]}}>
           {TETRAHEDRON.faces.map((_, i) => <Sheet key={i} points={pointsOf(TETRAHEDRON, i)} color={SEVEN[i * 2]} opacity={0.7} />)}
           <Bars segments={segmentsOf(TETRAHEDRON)} radius={0.034} />
         </Posed>
-        <Posed pose={{turn: turn(1.4), scale: 0.062, position: [0, 0.45, 0]}}><Szilassi opacity={() => 1} edge={0.24} /></Posed>
+        <Posed pose={{turn: turn(1.4), scale: 0.058, position: [0, 0.62, 0]}}><Szilassi opacity={() => 1} edge={0.24} /></Posed>
       </Stage>
       <Overlay>
-        <g transform={`translate(952 385) scale(${pulse})`} opacity={ask}>
+        <g transform={`translate(952 330) scale(${pulse})`} opacity={ask}>
           <circle r={140} fill="none" stroke={ROSE} strokeWidth={6} strokeDasharray="22 16" />
           <text y={48} textAnchor="middle" fontSize={140} fontWeight={900} fill={ROSE}>?</text>
         </g>
