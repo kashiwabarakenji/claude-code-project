@@ -18,8 +18,8 @@ import pyopenjtalk
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "narration"
-TARGET_RMS = 0.11
-PEAK = 0.95
+TARGET_RMS = 0.23  # 完成動画で約 -16 LUFS
+PEAK = 0.85
 SPEED = 1.1
 
 lines = json.loads((ROOT / "src/platonic/narration.json").read_text(encoding="utf-8"))
@@ -31,10 +31,11 @@ for line in lines:
     active = np.flatnonzero(np.abs(wave) > np.abs(wave).max() * 0.01)
     wave = wave[max(0, active[0] - rate // 50) : active[-1] + rate // 10]  # 前後の無音を詰める
     voiced = wave[np.abs(wave) > np.abs(wave).max() * 0.05]
-    gain = min(TARGET_RMS / np.sqrt(np.mean(voiced**2)), PEAK / np.abs(wave).max())
+    gain = TARGET_RMS / np.sqrt(np.mean(voiced**2))
     pcm = (wave * gain).astype("<f4").tobytes()
     subprocess.run(
         ["ffmpeg", "-y", "-loglevel", "error", "-f", "f32le", "-ar", str(rate), "-ac", "1", "-i", "-",
+         "-af", f"alimiter=limit={PEAK}:level=false",  # はみ出す山だけを抑える
          "-codec:a", "libmp3lame", "-b:a", "96k", str(OUT / f"{line['id']}.mp3")],
         input=pcm, check=True)
     durations[line["id"]] = round(len(wave) / rate, 3)
