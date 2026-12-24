@@ -9,6 +9,7 @@
     "noEmit": true,
     "noUnusedLocals": true,
     "skipLibCheck": true,
+    "resolveJsonModule": true,
     "allowImportingTsExtensions": true
   },
   "include": ["src", "remotion.config.ts"]

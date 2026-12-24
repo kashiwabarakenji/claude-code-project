@@ -1,4 +1,5 @@
 node_modules
 out/*
 !out/polyhedron.mp4
+!out/platonic_solids.mp4
 .remotion

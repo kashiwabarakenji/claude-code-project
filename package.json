@@ -6,12 +6,13 @@
   "scripts": {
     "studio": "remotion studio",
     "typecheck": "tsc --noEmit",
-    "test": "node --test src/geometry/polyhedra.test.ts",
+    "test": "node --test src/geometry/*.test.ts",
     "check:05s": "remotion still Polyhedron out/check_05s.png --frame=150",
     "check:15s": "remotion still Polyhedron out/check_15s.png --frame=450",
     "check:25s": "remotion still Polyhedron out/check_25s.png --frame=750",
     "check": "npm run check:05s && npm run check:15s && npm run check:25s",
-    "render": "remotion render Polyhedron out/polyhedron.mp4"
+    "render": "remotion render Polyhedron out/polyhedron.mp4",
+    "render:platonic": "remotion render PlatonicSolids out/platonic_solids.mp4"
   },
   "dependencies": {
     "@fontsource-variable/noto-sans-jp": "5.3.2",

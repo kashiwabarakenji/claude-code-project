@@ -36,7 +36,7 @@ export const eulerCharacteristic = (p: Polyhedron) =>
   p.vertices.length - p.edges.length + p.faces.length;
 
 /** 面の境界から重複のない辺を取り出し、上から下の順に並べる */
-const edgesFromFaces = (vertices: readonly Vec3[], faces: readonly Face[]): Edge[] => {
+export const edgesFromFaces = (vertices: readonly Vec3[], faces: readonly Face[]): Edge[] => {
   const seen = new Map<string, Edge>();
   for (const face of faces) {
     face.forEach((a, i) => {
