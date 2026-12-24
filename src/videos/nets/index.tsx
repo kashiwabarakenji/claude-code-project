@@ -42,7 +42,7 @@ const Unfold = ({t}: SceneProps) => {
   return (
     <>
       <Stage distance={7.6} y={-0.05}>
-        <group rotation={[mix(0.5, 1.15, open), mix(0.6, 0.12, open) + 0.06 * Math.sin(frame / 40), 0]} scale={mix(1.7, 0.98, open)}>
+        <group rotation={[mix(0.5, 1.15, open), mix(0.6, 0.12, open) + 0.06 * Math.sin(frame / 40), 0]} scale={mix(1.6, 0.92, Math.min(1, open * 1.6))}>
           <group position={[-center[0], -center[1], -center[2]]}>
             {folded.map(({corners}, i) => (
               <Sheet key={i} points={corners} color={COLORS.blue} opacity={0.36} />

@@ -107,7 +107,7 @@ const Ratio = ({t}: SceneProps) => {
         <Step at={t('b2', 0.25)} top={526} size={44}>1² + (x − 1)² + x² = 2²</Step>
         <Step at={t('b2', 0.5)} top={602} size={50} style={{color: COLORS.yellow}}>⇔ x² = x + 1</Step>
         <Box at={t('b3', 0.15)} top={714} height={140} size={48}>
-          φ = <Frac n={<>1 + <Sqrt>5</Sqrt></>} d="2" /> ≈ 1.618
+          φ =&nbsp;<Frac n={<>1 + <Sqrt>5</Sqrt></>} d="2" /> ≈ 1.618
         </Box>
       </Panel>
     </>

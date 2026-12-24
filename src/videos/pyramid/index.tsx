@@ -85,7 +85,7 @@ const Split = ({t}: SceneProps) => {
         </Step>
         <Step at={t('a3', 0.3)} top={504} size={42}>120° 回すと重なる → 合同</Step>
         <Box at={t('a4', 0.35)} top={640} height={150} size={54}>
-          1 つ分 = <Frac n="1" d="3" /> × 立方体
+          1 つ分 =&nbsp;<Frac n="1" d="3" />&nbsp;× 立方体
         </Box>
       </Panel>
     </>
