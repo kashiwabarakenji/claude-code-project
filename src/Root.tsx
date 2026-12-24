@@ -8,12 +8,17 @@ import * as eulerproof from './videos/eulerproof';
 import * as fullerene from './videos/fullerene';
 import * as geodesics from './videos/geodesics';
 import * as golden from './videos/golden';
+import * as greatcircles from './videos/greatcircles';
 import * as nets from './videos/nets';
 import * as polychora from './videos/polychora';
 import * as pyramid from './videos/pyramid';
 import * as rigidity from './videos/rigidity';
 import * as rotations from './videos/rotations';
 import * as simplex from './videos/simplex';
+import * as rupert from './videos/rupert';
+import * as szilassi from './videos/szilassi';
+import * as permutohedron from './videos/permutohedron';
+import * as mirrors from './videos/mirrors';
 import * as tiling from './videos/tiling';
 import * as torus from './videos/torus';
 import * as truncation from './videos/truncation';
@@ -38,6 +43,11 @@ const SERIES = {
   ShortestPath: geodesics,
   SimplexMethod: simplex,
   LatticePoints: ehrhart,
+  GreatCircles: greatcircles,
+  Rupert: rupert,
+  SevenFaces: szilassi,
+  Permutohedron: permutohedron,
+  Kaleidoscope: mirrors,
 };
 
 export const Root = () => (

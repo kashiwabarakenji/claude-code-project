@@ -18,4 +18,13 @@ out/*
 !out/shortest_path.mp4
 !out/simplex_method.mp4
 !out/lattice_points.mp4
+!out/great_circles.mp4
+!out/rupert.mp4
+!out/seven_faces.mp4
+!out/permutohedron.mp4
+!out/kaleidoscope.mp4
+!out/deltahedra.mp4
+!out/minkowski.mp4
+!out/dehn_invariant.mp4
+!out/delaunay.mp4
 .remotion

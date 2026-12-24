@@ -28,7 +28,16 @@
     "render:rigidity": "remotion render Rigidity out/rigidity.mp4",
     "render:geodesics": "remotion render ShortestPath out/shortest_path.mp4",
     "render:simplex": "remotion render SimplexMethod out/simplex_method.mp4",
-    "render:ehrhart": "remotion render LatticePoints out/lattice_points.mp4"
+    "render:ehrhart": "remotion render LatticePoints out/lattice_points.mp4",
+    "render:greatcircles": "remotion render GreatCircles out/great_circles.mp4",
+    "render:rupert": "remotion render Rupert out/rupert.mp4",
+    "render:szilassi": "remotion render SevenFaces out/seven_faces.mp4",
+    "render:permutohedron": "remotion render Permutohedron out/permutohedron.mp4",
+    "render:mirrors": "remotion render Kaleidoscope out/kaleidoscope.mp4",
+    "render:deltahedra": "remotion render Deltahedra out/deltahedra.mp4",
+    "render:minkowski": "remotion render Minkowski out/minkowski.mp4",
+    "render:dehn": "remotion render DehnInvariant out/dehn_invariant.mp4",
+    "render:delaunay": "remotion render Delaunay out/delaunay.mp4"
   },
   "dependencies": {
     "@fontsource-variable/noto-sans": "5.3.1",
