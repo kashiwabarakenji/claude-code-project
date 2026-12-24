@@ -12,9 +12,17 @@
     "check:25s": "remotion still Polyhedron out/check_25s.png --frame=750",
     "check": "npm run check:05s && npm run check:15s && npm run check:25s",
     "render": "remotion render Polyhedron out/polyhedron.mp4",
-    "render:platonic": "remotion render PlatonicSolids out/platonic_solids.mp4"
+    "render:platonic": "remotion render PlatonicSolids out/platonic_solids.mp4",
+    "render:truncation": "remotion render Truncation out/truncation.mp4",
+    "render:eulerproof": "remotion render EulerProof out/euler_proof.mp4",
+    "render:deficit": "remotion render AngularDeficit out/angular_deficit.mp4",
+    "render:torus": "remotion render Genus out/holed_polyhedra.mp4",
+    "render:nets": "remotion render CubeNets out/cube_nets.mp4",
+    "render:golden": "remotion render GoldenIcosahedron out/golden_icosahedron.mp4",
+    "render:pyramid": "remotion render PyramidVolume out/pyramid_volume.mp4"
   },
   "dependencies": {
+    "@fontsource-variable/noto-sans": "5.3.1",
     "@fontsource-variable/noto-sans-jp": "5.3.2",
     "@react-three/fiber": "9.8.2",
     "@remotion/cli": "4.0.551",

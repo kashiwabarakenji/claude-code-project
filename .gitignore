@@ -2,4 +2,11 @@ node_modules
 out/*
 !out/polyhedron.mp4
 !out/platonic_solids.mp4
+!out/truncation.mp4
+!out/euler_proof.mp4
+!out/angular_deficit.mp4
+!out/holed_polyhedra.mp4
+!out/cube_nets.mp4
+!out/golden_icosahedron.mp4
+!out/pyramid_volume.mp4
 .remotion
